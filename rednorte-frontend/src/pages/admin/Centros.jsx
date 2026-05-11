@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { adminRedService } from "../../api/adminRedService";
+import { Link } from "react-router-dom";
 
 export default function Centros() {
   const [centros, setCentros] = useState([]);
@@ -94,6 +95,7 @@ export default function Centros() {
             <th>Región</th>
             <th>Comuna</th>
             <th>Activo</th>
+            <th>Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -105,6 +107,11 @@ export default function Centros() {
               <td>{c.region}</td>
               <td>{c.comuna}</td>
               <td>{c.activo ? "Sí" : "No"}</td>
+              <td>
+  <Link className="btn btn-sm btn-outline-primary" to={`/admin/centros/${c.id}`}>
+    Ver / editar
+  </Link>
+</td>
             </tr>
           ))}
         </tbody>

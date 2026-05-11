@@ -9,6 +9,9 @@ export default function AgendaDoctor() {
     fechaHora: "",
   });
 
+  const [mensaje, setMensaje] = useState("");
+  const [error, setError] = useState("");
+
   const cargar = async () => {
     const data = await gestionClinicaService.listarCupos();
     setCupos(data);
@@ -20,14 +23,51 @@ export default function AgendaDoctor() {
 
   const crear = async (e) => {
     e.preventDefault();
-    await gestionClinicaService.crearCupo(form);
-    setForm({ hospital: "", especialidad: "", fechaHora: "" });
-    cargar();
+    setMensaje("");
+    setError("");
+
+    try {
+      await gestionClinicaService.crearCupo(form);
+      setMensaje("Cupo creado correctamente.");
+      setForm({ hospital: "", especialidad: "", fechaHora: "" });
+      cargar();
+    } catch {
+      setError("No se pudo crear el cupo.");
+    }
+  };
+
+  const reasignar = async (id) => {
+    setMensaje("");
+    setError("");
+
+    try {
+      const data = await gestionClinicaService.reasignarCupo(id);
+      setMensaje(data.mensaje || "Cupo reasignado correctamente.");
+      cargar();
+    } catch {
+      setError("No se pudo reasignar el cupo.");
+    }
+  };
+
+  const cancelar = async (id) => {
+    setMensaje("");
+    setError("");
+
+    try {
+      const data = await gestionClinicaService.registrarCancelacion(id);
+      setMensaje(data.mensaje || "Cancelación registrada correctamente.");
+      cargar();
+    } catch {
+      setError("No se pudo registrar la cancelación.");
+    }
   };
 
   return (
     <div>
       <h2>Agenda médica</h2>
+
+      {mensaje && <div className="alert alert-success">{mensaje}</div>}
+      {error && <div className="alert alert-danger">{error}</div>}
 
       <form className="card card-body shadow-sm mb-4" onSubmit={crear}>
         <div className="row">
@@ -60,6 +100,8 @@ export default function AgendaDoctor() {
             <th>Especialidad</th>
             <th>Fecha</th>
             <th>Estado</th>
+            <th>Paciente ID</th>
+            <th>Notificación</th>
             <th>Acciones</th>
           </tr>
         </thead>
@@ -72,18 +114,14 @@ export default function AgendaDoctor() {
               <td>{c.especialidad}</td>
               <td>{c.fechaHora}</td>
               <td>{c.estado}</td>
+              <td>{c.pacienteId || "Sin asignar"}</td>
+              <td>{c.estadoNotificacion}</td>
               <td>
-                <button
-                  className="btn btn-sm btn-primary me-2"
-                  onClick={() => gestionClinicaService.reasignarCupo(c.id)}
-                >
+                <button className="btn btn-sm btn-primary me-2" onClick={() => reasignar(c.id)}>
                   Reasignar
                 </button>
 
-                <button
-                  className="btn btn-sm btn-warning"
-                  onClick={() => gestionClinicaService.registrarCancelacion(c.id)}
-                >
+                <button className="btn btn-sm btn-warning" onClick={() => cancelar(c.id)}>
                   Cancelación
                 </button>
               </td>

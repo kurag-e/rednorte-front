@@ -20,7 +20,7 @@ export default function AdminLayout() {
             <Link className="nav-link" to="/admin/centros">Centros</Link>
             <Link className="nav-link" to="/admin/especialidades">Especialidades</Link>
             <Link className="nav-link" to="/admin/clinica">Gestión Clínica</Link>
-            <Link className="nav-link" to="/admin/usuarios">Usuarios</Link>
+            <Link className="nav-link" to="/admin/gestion-usuarios">Usuarios</Link>
             <button className="btn btn-outline-light btn-sm ms-2" onClick={handleLogout}>
               Salir
             </button>

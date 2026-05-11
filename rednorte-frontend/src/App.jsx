@@ -22,6 +22,10 @@ import CambiarPassword from "./pages/paciente/CambiarPassword.jsx";
 
 import RegistroPaciente from "./pages/RegistroPaciente.jsx";
 
+import CentroDetalle from "./pages/admin/CentroDetalle.jsx";
+import CentroEspecialidades from "./pages/admin/CentroEspecialidades.jsx";
+import EstadoAtencion from "./pages/paciente/EstadoAtencion.jsx";
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -42,6 +46,8 @@ export default function App() {
           <Route path="especialidades" element={<Especialidades />} />
           <Route path="clinica" element={<AdminClinica />} />
           <Route path="gestion-usuarios" element={<GestionUsuarios />} />
+<Route path="centros/:id" element={<CentroDetalle />} />
+<Route path="centros/:id/especialidades" element={<CentroEspecialidades />} />
         </Route>
 
         <Route
@@ -68,6 +74,7 @@ export default function App() {
           <Route index element={<PacienteHome />} />
           <Route path="perfil" element={<PerfilPaciente />} />
           <Route path="cambiar-password" element={<CambiarPassword />} />
+          <Route path="estado-atencion" element={<EstadoAtencion />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/login" />} />

@@ -18,6 +18,7 @@ export default function PacienteLayout() {
 
           <div className="navbar-nav ms-auto">
             <Link className="nav-link" to="/paciente/perfil">Mi perfil</Link>
+            <Link className="nav-link" to="/paciente/estado-atencion">Estado atención</Link>
             <Link className="nav-link" to="/paciente/cambiar-password">Cambiar clave</Link>
             <button className="btn btn-outline-light btn-sm ms-2" onClick={handleLogout}>
               Salir
