@@ -1,122 +1,79 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./pages/Login.jsx";
+import PrivateRoute from "./auth/PrivateRoute.jsx";
 
-function App() {
-  const [count, setCount] = useState(0)
+import AdminLayout from "./layouts/AdminLayout.jsx";
+import DoctorLayout from "./layouts/DoctorLayout.jsx";
+import PacienteLayout from "./layouts/PacienteLayout.jsx";
 
+import AdminHome from "./pages/admin/AdminHome.jsx";
+import Centros from "./pages/admin/Centros.jsx";
+import Especialidades from "./pages/admin/Especialidades.jsx";
+import AdminClinica from "./pages/admin/AdminClinica.jsx";
+import GestionUsuarios from "./pages/admin/GestionUsuarios.jsx";
+
+import DoctorHome from "./pages/doctor/DoctorHome.jsx";
+import ListaEsperaDoctor from "./pages/doctor/ListaEsperaDoctor.jsx";
+import AgendaDoctor from "./pages/doctor/AgendaDoctor.jsx";
+
+import PacienteHome from "./pages/paciente/PacienteHome.jsx";
+import PerfilPaciente from "./pages/paciente/PerfilPaciente.jsx";
+import CambiarPassword from "./pages/paciente/CambiarPassword.jsx";
+
+import RegistroPaciente from "./pages/RegistroPaciente.jsx";
+
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" />} />
+        <Route path="/login" element={<Login />} />
+
+        <Route
+          path="/admin"
+          element={
+            <PrivateRoute allowedRoles={["admin"]}>
+              <AdminLayout />
+            </PrivateRoute>
+          }
         >
-          Count is {count}
-        </button>
-      </section>
+          <Route index element={<AdminHome />} />
+          <Route path="centros" element={<Centros />} />
+          <Route path="especialidades" element={<Especialidades />} />
+          <Route path="clinica" element={<AdminClinica />} />
+          <Route path="gestion-usuarios" element={<GestionUsuarios />} />
+        </Route>
 
-      <div className="ticks"></div>
+        <Route
+          path="/doctor"
+          element={
+            <PrivateRoute allowedRoles={["doctor"]}>
+              <DoctorLayout />
+            </PrivateRoute>
+          }
+        >
+          <Route index element={<DoctorHome />} />
+          <Route path="lista-espera" element={<ListaEsperaDoctor />} />
+          <Route path="agenda" element={<AgendaDoctor />} />
+        </Route>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <Route
+          path="/paciente"
+          element={
+            <PrivateRoute allowedRoles={["patient", "paciente"]}>
+              <PacienteLayout />
+            </PrivateRoute>
+          }
+        >
+          <Route index element={<PacienteHome />} />
+          <Route path="perfil" element={<PerfilPaciente />} />
+          <Route path="cambiar-password" element={<CambiarPassword />} />
+        </Route>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <Route path="*" element={<Navigate to="/login" />} />
+
+        <Route path="/registro" element={<RegistroPaciente />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
-export default App
