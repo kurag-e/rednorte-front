@@ -19,6 +19,7 @@ export default function DoctorLayout() {
           <div className="navbar-nav ms-auto">
             <Link className="nav-link" to="/doctor/lista-espera">Lista de espera</Link>
             <Link className="nav-link" to="/doctor/agenda">Agenda</Link>
+            
             <button className="btn btn-outline-light btn-sm ms-2" onClick={handleLogout}>
               Salir
             </button>

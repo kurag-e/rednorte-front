@@ -21,11 +21,11 @@ import PerfilPaciente from "./pages/paciente/PerfilPaciente.jsx";
 import CambiarPassword from "./pages/paciente/CambiarPassword.jsx";
 
 import RegistroPaciente from "./pages/RegistroPaciente.jsx";
+import SolicitarHoraPaciente from "./pages/paciente/SolicitarHoraPaciente.jsx";
 
 import CentroDetalle from "./pages/admin/CentroDetalle.jsx";
 import CentroEspecialidades from "./pages/admin/CentroEspecialidades.jsx";
 import EstadoAtencion from "./pages/paciente/EstadoAtencion.jsx";
-
 export default function App() {
   return (
     <BrowserRouter>
@@ -75,6 +75,7 @@ export default function App() {
           <Route path="perfil" element={<PerfilPaciente />} />
           <Route path="cambiar-password" element={<CambiarPassword />} />
           <Route path="estado-atencion" element={<EstadoAtencion />} />
+        <Route path="solicitar-hora" element={<SolicitarHoraPaciente />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/login" />} />
