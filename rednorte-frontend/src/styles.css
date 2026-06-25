@@ -1,0 +1,30 @@
+body {
+  background-color: #f4f7fb;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border: none;
+  border-radius: 16px;
+}
+
+.card {
+  border-radius: 14px;
+}
+
+.navbar-brand {
+  letter-spacing: 0.3px;
+}
+
+.table {
+  font-size: 0.95rem;
+}
